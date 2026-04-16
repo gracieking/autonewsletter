@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Editor & system
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Coverage
+coverage/
+.coverage
+htmlcov/
+
+# Docker
+*.sql
+!scripts/*.sql
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Git
+.git/
+.gitignore

@@ -1,26 +1,50 @@
-# dependencies
-node_modules/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
 
-# build output
-dist/
+# Conda
+.conda/
+*.conda
+.condarc.local
 
-# environment & secrets
+# Environment & secrets
 .env
 .env.*
+!.env.example
+!environment.yml
 
-# logs
+# Logs
 logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
 
-# editor & system
+# Database
+*.db
+*.sqlite
+
+# Editor & system
 .DS_Store
 .vscode/
+.idea/
 *.swp
 
-# coverage
+# Coverage
 coverage/
+.coverage
+htmlcov/
 
+# Alembic
+alembic/versions/*.pyc
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+.worktrees/

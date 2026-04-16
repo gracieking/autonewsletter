@@ -1,0 +1,60 @@
+{% extends "sqladmin/layout.html" %}
+
+{% block content_header %}
+<div class="container-xl">
+  <div class="page-header">
+    <div class="row align-items-center">
+      <div class="col-auto">
+        <h2 class="page-title">
+          Trigger Newsletter
+        </h2>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container-xl">
+  <div class="row row-cards">
+    <div class="col-12 col-md-6">
+      <div class="card">
+        <div class="card-body">
+          {% if flash %}
+          <div class="alert {% if 'started' in flash %}alert-success{% else %}alert-warning{% endif %} mb-3" role="alert">
+            {{ flash }}
+          </div>
+          {% endif %}
+          <div class="mb-3">
+            <span class="text-muted">Status: </span>
+            {% if trigger_running %}
+            <span class="badge bg-warning text-dark">Running</span>
+            {% else %}
+            <span class="badge bg-success">Idle</span>
+            {% endif %}
+          </div>
+          {% if last_run_at %}
+          <div class="mb-3 small text-muted">
+            Last run: {{ last_run_at.strftime('%Y-%m-%d %H:%M:%S UTC') }}
+            {% if last_run_error %}
+            — <span class="text-danger">{{ last_run_error }}</span>
+            {% else %}
+            — <span class="text-success">completed successfully</span>
+            {% endif %}
+          </div>
+          {% endif %}
+          <p class="text-muted mb-4">This will send the newsletter to all active subscribers immediately.</p>
+          <form method="POST">
+            <button type="submit" class="btn btn-primary" {% if trigger_running %}disabled{% endif %}>
+              <i class="fa-solid fa-paper-plane me-2"></i>Run Newsletter Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% if trigger_running %}
+<script>setTimeout(function(){ location.reload(); }, 5000);</script>
+{% endif %}
+{% endblock %}
